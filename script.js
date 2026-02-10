@@ -379,18 +379,33 @@ function handleItems(item) {
     }
   });
 
+  function resetAll() {
+    grandTotalValue = 0;
+    yourCartText.textContent = "0";
+    grandTotalOne.textContent = `$0.00`;
+    grandTotalTwo.textContent = `$0.00`;
+    orderTotal.classList.add("hidden");
+    neutral.classList.add("hidden");
+    yourCartImg.classList.remove("hidden");
+    addToCartBtn.classList.remove("hidden");
+    productCartBtn.classList.add("hidden");
+    confirmOrderView.classList.add("hidden");
+    cartDisplay.classList.add("hidden");
+    productCount.textContent = "1";
+    cartProductQty.textContent = "1";
+    quantity.textContent = "1";
+
+    cartProductTotal.textContent = item.price.toFixed(2);
+    productTotal.textContent = `$${item.price.toFixed(2)}`;
+    priceTotal.textContent = `$${item.price.toFixed(2)}`;
+  }
+
   startNewBtn.addEventListener("click", function () {
     startNewContent.classList.add("hidden");
     overlay.classList.add("hidden");
     body.classList.remove("overflow-hidden");
-    confirmBtn.classList.add("hidden");
-    neutral.classList.add("hidden");
-    yourCartImg.classList.remove("hidden");
-    orderTotal.classList.add("hidden");
-    cartDisplay.classList.add("hidden");
-    productCartBtn.classList.add("hidden");
-    addToCartBtn.classList.remove("hidden");
-    yourCartText.textContent = "0";
+
+    resetAll();
   });
 }
 
