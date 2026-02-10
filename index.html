@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="css/style.css" />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="./images/favicon-32x32.png"
+    />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Red+Hat+Text:ital,wght@0,300..700;1,300..700&display=swap"
+      rel="stylesheet"
+    />
+
+    <title>Product-list-with-cart</title>
+  </head>
+  <body class="bg-rose100">
+    <!-- Global container -->
+    <div class="w-full min-h-screen p-20 m-auto md:max-w-7xl">
+      <div class="overlay fixed inset-0 bg-black/50 z-40 hidden"></div>
+      <!-- Header -->
+      <h1 class="text-5xl text-rose900 font-redhat font-bold">Desserts</h1>
+      <!-- main section -->
+      <section class="grid grid-cols-1 md:grid-cols-3">
+        <main
+          class="product__preview grid grid-cols-1 md:grid-cols-3 gap-4 md:col-span-2 main__content"
+        >
+          <!-- Products container -->
+
+          <!-- <div class="product__cart-${products.id} relative">
+            <div class="product__image relative mt-6 w-full mb-6">
+              <img
+                src="images/image-waffle-mobile.jpg"
+                alt=""
+                class="md:hidden rounded-xl"
+              />
+              <img
+                src="images/image-waffle-desktop.jpg"
+                alt=""
+                class="hidden md:block mt-6 rounded-xl w-full"
+              />
+              
+
+              <button
+                class="add__to__cart py-2 text-rose900 text-sm w-[126px] md:w-2/3 font-redhat font-semibold bg-white flex flex-row-reverse items-center justify-center rounded-full absolute left-1/2 -translate-x-1/2 -bottom-4 gap-2"
+              >
+                Add to cart
+                <img src="images/icon-add-to-cart.svg" alt="" class="w-4" />
+              </button>
+              <div
+                class="product__sum flex flex-row bg-red justify-between gap-6 absolute left-1/2 -translate-x-1/2 -bottom-4 rounded-full py-2 px-4 md:w-2/3"
+              >
+                <img
+                  src="images/icon-decrement-quantity.svg"
+                  alt=""
+                  class="decrement-${products.id} p-1 w-5 h-5 border rounded-full cursor-pointer"
+                />
+                <p class="product-count-${products.id} text-rose50">1</p>
+                <img
+                  src="images/icon-increment-quantity.svg"
+                  alt=""
+                  class="increment-${products.id} p-1 w-5 h-5 border rounded-full cursor-pointer"
+                />
+              </div>
+            </div>
+            <p
+              class="product__category-${products.id} text-sm font-redhat font-semibold text-rose300 mt-4"
+            >
+              Waffle
+            </p>
+            <h3
+              class="product__name-${products.id} text-lg text-rose900 font-semibold font-redhat"
+            >
+              waffle with berries
+            </h3>
+            <p
+              class="product__price-${products.id} text-red text-lg font-redhat font-semibold"
+            >
+              $6.50
+            </p>
+          </div> -->
+        </main>
+
+        <!-- cart -->
+        <aside
+          class="dessert__cart flex flex-col p-4 bg-white rounded-xl mt-16 md:-mt-4 md:ml-8 h-fit"
+        >
+          <h2 class="yourcartcount text-3xl text-red font-redhat font-bold">
+            Your cart (<span class="cart__count">0</span>)
+          </h2>
+          <!-- cart empty img -->
+          <div class="yourcartimg flex flex-col items-center justify-center">
+            <img
+              src="images/illustration-empty-cart.svg"
+              alt=""
+              class="w-1/2 mt-4"
+            />
+            <p
+              class="yourcarttext text-lg text-rose500 font-redhat font-semibold text-center"
+            >
+              Your added items is will appear here
+            </p>
+          </div>
+
+          <!-- cart fill -->
+          <section class="fill__cart">
+            <!-- <div class="confirm__order__preview bg-rose50 p-4 mt-4 rounded-lg">
+              <div
+                class="flex gap-4 items-center fill__container justify-between"
+              >
+                <img
+                  src="images/image-waffle-thumbnail.jpg"
+                  alt=""
+                  class="w-10 rounded-lg"
+                />
+                <div class="flex flex-col justify-center">
+                  <p
+                    class="cartproduct__name-${products.id} items-center font-redhat font-semibold text-rose900"
+                  >
+                    Waffle with berries
+                  </p>
+
+                  <div class="relative">
+                    <p class="text-sm text-red font-bold">
+                      <span
+                        class="cartproduct__qty-${products.id} cursor-pointer"
+                        >1</span
+                      >x
+                      <span
+                        class="cartproduct__rate-${products.id} text-rose500 font-normal cursor-pointer"
+                        >$6.50</span
+                      >
+                      <span
+                        class="cartproduct__total-${products.id} text-rose500 font-semibold cursor-pointer"
+                        >$6.50</span
+                      >
+                    </p>
+                  </div>
+                </div>
+                <img
+                  src="images/icon-remove-item.svg"
+                  alt=""
+                  class="removeicon border rounded-full border-rose500 p-0.5"
+                />
+              </div>
+            </div> -->
+            <div
+              class="cartborder items-center py-2 border-b border-rose200"
+            ></div>
+          </section>
+
+          <!-- order Total -->
+          <div class="order-total hidden">
+            <p
+              class="grandtotal__one flex justify-between text-xl font-bold mt-4 font-redhat text-rose900 items-center"
+            >
+              <span
+                class="ordertext flex flex-col capitalize text-sm font-normal font-redhat"
+                >order total</span
+              >
+              <span class="grandtotal__one__value">$0.00</span>
+            </p>
+          </div>
+          <!-- icon with text-->
+          <div class="neutral__section hidden">
+            <div
+              class="neutral__content mt-4 flex bg-rose100 rounded justify-center gap-4 p-2"
+            >
+              <img src="images/icon-carbon-neutral.svg" alt="" />
+              <p class="neutral__text text-sm font-redhat text-rose900">
+                This is a
+                <strong>carbon-neutral</strong> delivery
+              </p>
+            </div>
+          </div>
+          <!-- confirm Order -->
+          <button
+            class="confirmorderbtn mt-4 text-rose50 text-lg font-semibold font-redhat bg-red/90 py-2 w-full rounded-full hover:bg-red hidden"
+          >
+            confirm order
+          </button>
+        </aside>
+      </section>
+    </div>
+
+    <div
+      class="startnewcontent top-32 bg-white rounded-t-3xl w-full md:max-w-xl p-10 absolute z-50 md:top-1/2 md:left-1/2 md:-translate-x-1/2 md:-translate-y-1/2 h-min md:h-min md:-mt-0 md:rounded-3xl hidden"
+    >
+      <div class="start__new__icon">
+        <img src="images/icon-order-confirmed.svg" alt="" />
+      </div>
+      <h2
+        class="start__new__header order-confirmed-header text-3xl text-rose900 font-bold font-redhat mt-4"
+      >
+        Order Confirmed
+      </h2>
+      <p class="start__new__text text-sm text-rose500 font-redhat">
+        We hope enjoy your food
+      </p>
+      <!-- orderconfirmed cart -->
+      <div
+        class="startpreviewcontent overflow-y-auto bg-rose50 p-4 mt-4 rounded-lg w-full max-h-[300px]"
+      >
+        <!-- <div class="start__new">
+          <div class="start__content flex gap-4 items-center">
+            <img
+              src="images/image-waffle-thumbnail.jpg"
+              alt=""
+              class="rounded-xl"
+            />
+            <div class="flex flex-col gap-4 justify-center">
+              <p
+                class="productsname-${products.id} items-center font-redhat font-semibold text-rose900"
+              >
+                Waffle with berries
+              </p>
+
+              <div class="relative">
+                <p
+                  class="productscalc-${products.id} text-sm text-red font-bold"
+                >
+                  <span class="quantity-${products.id} cursor-pointer">1</span>x
+                  <span
+                    class="rate-${products.id} text-rose500 font-normal cursor-pointer"
+                    >$6.50</span
+                  >
+                  <span
+                    class="productpricetotal-${products.id} text-rose500 font-semibold cursor-pointer"
+                    >$6.50</span
+                  >
+                </p>
+              </div>
+            </div>
+            <div
+              class="pricetotal-${products.id} text-rose500 font-semibold cursor-pointer ml-32"
+            >
+              $6.50
+            </div>
+            <hr class="items-center py-2 border-b" />
+          </div>
+        </div> -->
+      </div>
+
+      <p
+        class="grand flex justify-between text-xl font-bold mt-4 font-redhat text-rose900 items-center px-6"
+      >
+        <span
+          class="ordertext-1 flex flex-col capitalize text-sm font-normal font-redhat"
+          >order total</span
+        >
+        <span class="grandtotal">$0.00</span>
+      </p>
+      <button
+        class="startneworder__btn mt-4 text-rose50 text-lg font-semibold font-redhat bg-red/90 py-2 w-full rounded-full hover:bg-red capitalize"
+      >
+        start new order
+      </button>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
